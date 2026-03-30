@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блокировки — не угроза. Это твой шанс.</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; background: #fff; color: #111; overflow-x: hidden; }
+:root { --red: #E5243B; --red-dark: #C41E33; --black: #111; --white: #fff; --gray: #666; --light: #f5f5f5; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 20px; position: relative; overflow: hidden; background: var(--black); color: var(--white); }
+.hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 40%, rgba(229,36,59,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 60%, rgba(229,36,59,0.08) 0%, transparent 40%); animation: pulse-bg 8s ease-in-out infinite alternate; }
+@keyframes pulse-bg { 0% { transform: scale(1) rotate(0deg); } 100% { transform: scale(1.05) rotate(2deg); } }
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+.hero h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(36px, 7vw, 80px); font-weight: 800; line-height: 1.1; margin-bottom: 24px; animation: fadeUp 1s ease 0.5s both; }
+.hero h1 span { color: var(--red); }
+.hero-sub { font-size: clamp(16px, 2.2vw, 22px); color: rgba(255,255,255,0.65); line-height: 1.6; max-width: 700px; margin: 0 auto 40px; animation: fadeUp 1s ease 0.7s both; }
+.hero-cta { animation: fadeUp 1s ease 0.9s both; }
+.hero-cta a { display: inline-block; padding: 16px 40px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 100px; transition: all 0.3s; letter-spacing: 0.5px; }
+.hero-cta a:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(229,36,59,0.35); }
+.scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; z-index: 2; }
+.scroll-indicator span { display: block; width: 2px; height: 40px; background: linear-gradient(to bottom, rgba(229,36,59,0.8), transparent); margin: 0 auto; }
+@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+section { padding: 100px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label { font-family: 'Unbounded', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 16px; font-weight: 600; }
+.section-title { font-family: 'Unbounded', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.2; margin-bottom: 24px; }
+.section-text { font-size: 17px; line-height: 1.8; color: var(--gray); max-width: 800px; }
+.quote-block { max-width: 900px; margin: 0 auto; padding: 40px 48px; border-left: 4px solid var(--red); background: var(--light); border-radius: 0 20px 20px 0; position: relative; }
+.quote-block.dark { background: rgba(255,255,255,0.05); }
+.quote-text { font-size: 17px; line-height: 1.8; color: var(--gray); font-style: italic; }
+.quote-block.dark .quote-text { color: rgba(255,255,255,0.7); }
+.quote-author { margin-top: 16px; font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 600; color: var(--red); }
+.quote-block::before { content: '\00AB'; position: absolute; top: 16px; left: 16px; font-family: 'Unbounded', sans-serif; font-size: 48px; color: rgba(229,36,59,0.12); line-height: 1; }
+.stats-section { background: var(--light); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 60px; }
+.stat-card { background: var(--white); border-radius: 20px; padding: 40px 32px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(0,0,0,0.05); }
+.stat-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+.stat-number { font-family: 'Unbounded', sans-serif; font-size: 44px; font-weight: 800; color: var(--red); line-height: 1; margin-bottom: 12px; }
+.stat-unit { font-size: 20px; font-weight: 400; }
+.stat-label { font-size: 14px; color: var(--gray); line-height: 1.5; }
+.audience-section { background: var(--black); color: var(--white); }
+.audience-section .section-label { color: var(--red); }
+.audience-section .section-text { color: rgba(255,255,255,0.55); }
+.audience-bars { margin-top: 60px; }
+.audience-bar-item { margin-bottom: 28px; }
+.audience-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.audience-bar-name { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.audience-bar-count { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--red); }
+.audience-bar-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+.audience-bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--red), #ff6b6b); width: 0; transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.quiz-section { background: var(--light); }
+.quiz-container { background: var(--white); border-radius: 24px; padding: 48px; margin-top: 48px; border: 1px solid rgba(0,0,0,0.06); max-width: 800px; }
+.quiz-question { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 32px; line-height: 1.4; }
+.quiz-step-indicator { font-size: 13px; color: var(--gray); margin-bottom: 16px; letter-spacing: 1px; }
+.quiz-options { display: flex; flex-direction: column; gap: 12px; }
+.quiz-option { padding: 18px 24px; border: 2px solid rgba(0,0,0,0.08); border-radius: 14px; cursor: pointer; transition: all 0.3s; font-size: 16px; line-height: 1.5; }
+.quiz-option:hover { border-color: var(--red); background: rgba(229,36,59,0.03); }
+.quiz-option.correct { border-color: #22c55e; background: rgba(34,197,94,0.08); }
+.quiz-option.wrong { border-color: var(--red); background: rgba(229,36,59,0.08); opacity: 0.6; }
+.quiz-result { padding: 24px; border-radius: 14px; background: rgba(229,36,59,0.05); border-left: 4px solid var(--red); margin-top: 24px; font-size: 15px; line-height: 1.7; display: none; }
+.quiz-result.visible { display: block; animation: fadeUp 0.5s ease; }
+.quiz-next { display: none; margin-top: 24px; padding: 14px 32px; background: var(--black); color: var(--white); border: none; border-radius: 100px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Manrope', sans-serif; transition: all 0.3s; }
+.quiz-next.visible { display: inline-block; }
+.quiz-next:hover { background: var(--red); }
+.timeline { position: relative; margin-top: 60px; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--red), rgba(229,36,59,0.1)); }
+.timeline-item { position: relative; margin-bottom: 48px; padding-left: 24px; }
+.timeline-item::before { content: ''; position: absolute; left: -32px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); border: 3px solid var(--white); box-shadow: 0 0 0 3px var(--red); }
+.timeline-year { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 700; color: var(--red); margin-bottom: 8px; }
+.timeline-title { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.timeline-text { font-size: 15px; color: var(--gray); line-height: 1.7; }
+.timeline-profit { display: inline-block; margin-top: 12px; padding: 6px 16px; background: rgba(229,36,59,0.08); border-radius: 100px; font-size: 13px; font-weight: 700; color: var(--red); }
+.growth-chart { margin-top: 48px; background: var(--white); border-radius: 24px; padding: 40px; border: 1px solid rgba(0,0,0,0.06); }
+.chart-bars { display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: 280px; padding-top: 40px; }
+.chart-bar-wrapper { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 100px; }
+.chart-bar-value { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--black); }
+.chart-bar { width: 100%; border-radius: 12px 12px 4px 4px; background: linear-gradient(to top, var(--red), #ff6b6b); transition: height 1.5s cubic-bezier(0.22, 1, 0.36, 1); height: 0; min-height: 4px; }
+.chart-bar-label { font-size: 14px; font-weight: 600; margin-top: 12px; color: var(--gray); }
+.chart-bar-growth { font-size: 11px; color: #22c55e; font-weight: 700; margin-top: 4px; }
+.platforms-visual { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-top: 48px; }
+.platform-card { background: var(--light); border-radius: 16px; padding: 24px 16px; text-align: center; transition: all 0.3s; cursor: default; }
+.platform-card:hover { background: var(--black); color: var(--white); transform: scale(1.05); }
+.platform-card:hover .platform-card-name { color: var(--white); }
+.platform-icon { font-size: 32px; margin-bottom: 12px; }
+.platform-card-name { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 600; transition: color 0.3s; }
+.cta-section { background: var(--black); color: var(--white); text-align: center; }
+.cta-section .section-title { color: var(--white); max-width: 800px; margin: 0 auto 24px; }
+.cta-highlight { display: inline-block; background: var(--red); color: var(--white); padding: 4px 16px; border-radius: 8px; margin: 0 4px; }
+.cta-text { font-size: 18px; color: rgba(255,255,255,0.6); max-width: 650px; margin: 0 auto 40px; line-height: 1.7; }
+.cta-button { display: inline-block; padding: 20px 48px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 100px; font-family: 'Manrope', sans-serif; transition: all 0.3s; border: none; cursor: pointer; letter-spacing: 0.5px; }
+.cta-button:hover { background: var(--red-dark); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(229,36,59,0.4); }
+.max-section { background: var(--red); color: var(--white); text-align: center; position: relative; overflow: hidden; }
+.max-section::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: rgba(255,255,255,0.06); border-radius: 50%; }
+.max-section .section-label { color: rgba(255,255,255,0.7); }
+.max-badge { display: inline-block; padding: 10px 24px; background: rgba(255,255,255,0.15); border-radius: 100px; font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+.max-title { font-family: 'Unbounded', sans-serif; font-size: clamp(28px, 5vw, 54px); font-weight: 800; line-height: 1.15; margin-bottom: 24px; }
+.max-text { font-size: 18px; line-height: 1.7; max-width: 700px; margin: 0 auto 24px; opacity: 0.9; }
+.max-features { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-top: 48px; }
+.max-feature { background: rgba(255,255,255,0.12); border-radius: 16px; padding: 24px 32px; backdrop-filter: blur(10px); min-width: 200px; }
+.max-feature-title { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.max-feature-text { font-size: 13px; opacity: 0.8; line-height: 1.5; }
+.accordion-item { border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 8px; }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; cursor: pointer; font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 600; transition: color 0.3s; }
+.accordion-header:hover { color: var(--red); }
+.accordion-icon { font-size: 24px; transition: transform 0.3s; color: var(--red); font-weight: 300; }
+.accordion-item.open .accordion-icon { transform: rotate(45deg); }
+.accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.accordion-body-inner { padding: 0 0 24px; font-size: 15px; line-height: 1.8; color: var(--gray); }
+.counter { display: inline-block; }
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+.adv-card { border: 1px solid rgba(0,0,0,0.06); border-radius: 20px; padding: 36px; transition: all 0.3s; position: relative; overflow: hidden; }
+.adv-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: var(--red); transition: height 0.5s; }
+.adv-card:hover::before { height: 100%; }
+.adv-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.06); }
+.adv-number { font-family: 'Unbounded', sans-serif; font-size: 48px; font-weight: 800; color: rgba(229,36,59,0.12); margin-bottom: 12px; }
+.adv-title { font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.adv-text { font-size: 14px; color: var(--gray); line-height: 1.7; }
+.alumni-block { border-radius: 20px; padding: 40px 48px; margin-top: 48px; text-align: center; border: 2px dashed rgba(229,36,59,0.3); }
+.alumni-icon { font-size: 48px; margin-bottom: 16px; }
+.alumni-title { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.alumni-text { font-size: 16px; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+@media (max-width: 768px) {
+  section { padding: 60px 16px; }
+  .quiz-container { padding: 28px 20px; }
+  .growth-chart { padding: 24px 16px; }
+  .chart-bars { gap: 8px; height: 200px; }
+  .chart-bar-value { font-size: 11px; }
+  .timeline { padding-left: 30px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .max-features { gap: 12px; }
+  .max-feature { min-width: 150px; padding: 16px 20px; }
+  .quote-block { padding: 28px 24px 28px 28px; }
+  .alumni-block { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="hero-content">
+    <h1>Блокировки — <br>не угроза.<br><span>Это твой шанс.</span></h1>
+    <p class="hero-sub">Пока все боятся изменений, профессиональные маркетологи в сфере рекламы зарабатывают на них больше, чем когда-либо. Разбираемся в фактах.</p>
+    <div class="hero-cta"><a href="#facts">Узнать почему ↓</a></div>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<section class="stats-section" id="facts">
+  <div class="container">
+    <div class="section-label reveal">Факты и цифры</div>
+    <h2 class="section-title reveal">Рекламный рынок<br>не просто жив — он растёт</h2>
+    <p class="section-text reveal">Рекламный рынок России в 2025 году достиг почти 1 трлн рублей и продолжает расти. Прогноз на 2026 — превышение отметки в 2 трлн с учётом всех сегментов. Это не временный тренд, а устойчивая реальность.</p>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number"><span class="counter" data-target="982">0</span></div>
+        <div class="stat-label">млрд ₽ — объём рекламного рынка России в 2025 г. (АКАР)</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">+<span class="counter" data-target="24">0</span><span class="stat-unit">%</span></div>
+        <div class="stat-label">прогноз роста на 2026 г. (Okkam)</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number"><span class="counter" data-target="55">0</span></div>
+        <div class="stat-label">млрд ₽ — объём инфлюенс-маркетинга в 2025 г. с прогнозом роста +13%</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number"><span class="counter" data-target="85">0</span><span class="stat-unit">%</span></div>
+        <div class="stat-label">директоров по маркетингу говорят о дефиците квалифицированных специалистов (Digital Geeks / ВШЭ)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 20px;">
+  <div class="container">
+    <div class="quote-block reveal">
+      <div class="quote-text">Мы понимаем, что какие бы социальные сети ни были заблокированы, потребность нашего клиента в продажах и увеличении видимости на рынке не может прекратиться. Мы в принципе не можем спроектировать ситуацию, когда бизнесу не нужен маркетинг. Обо мне как о компании должны узнать, ко мне должны прийти, меня должны выбрать. Это и делаем мы — маркетологи в сфере рекламы.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label reveal">Кого ищет рынок</div>
+    <h2 class="section-title reveal">Специалистов нового<br>уровня — почти нет</h2>
+    <p class="section-text reveal">85% директоров по маркетингу в России говорят о дефиците опытных маркетологов (данные агентства Digital Geeks и ВШЭ). Спрос на digital-маркетологов за последние 2 года вырос на 52% (анализ Минтруда). Но проблема глубже — не хватает не просто «маркетологов», а специалистов, которые умеют работать по-новому:</p>
+    <div class="adv-grid" style="margin-top:40px;">
+      <div class="adv-card reveal">
+        <div class="adv-number" style="font-size:32px;">⚡</div>
+        <div class="adv-title">Мультиплатформенность</div>
+        <div class="adv-text">Большинство специалистов умеют работать в 2–3 соцсетях. Рынку нужны те, кто владеет 6–7 площадками и понимает, как их связать в единую стратегию для клиента.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number" style="font-size:32px;">🧭</div>
+        <div class="adv-title">Маркетинговая стратегия</div>
+        <div class="adv-text">Мало кто умеет формировать полноценную маркетинговую стратегию, выстраивать путь клиента в новых реалиях и предусматривать все виды касаний с аудиторией. Бизнес отчаянно ищет таких специалистов.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number" style="font-size:32px;">💬</div>
+        <div class="adv-title">Новые мессенджеры</div>
+        <div class="adv-text">Никто не умеет работать с новыми площадками — MAX, обновлённый Дзен, новые рекламные форматы в Telegram. Те, кто освоит их первыми, получат колоссальное конкурентное преимущество.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number" style="font-size:32px;">📊</div>
+        <div class="adv-title">Рабочие связки</div>
+        <div class="adv-text">Просто закупить рекламу — недостаточно. Нужно уметь формировать кросс-канальные связки, совмещать площадки, растить клиента вдолгую. Это стоит дороже и даёт стабильный доход.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 20px; background:var(--light);">
+  <div class="container">
+    <div class="quote-block reveal" style="background:var(--white);">
+      <div class="quote-text">Сам клиент в условиях 2026 года обеспечить себе присутствие на рынке вообще не может. Ещё в 21–22 году он мог интуитивно вести контент, самостоятельно написать блогеру, и кое-как это работало. Сейчас это вообще не работает. Рынок стал профессиональным, и клиент без маркетолога просто не может расти. Именно поэтому спрос на нас — маркетологов в сфере рекламы — колоссальный.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section class="audience-section">
+  <div class="container">
+    <div class="section-label reveal">Аудитория в России · 2025–2026</div>
+    <h2 class="section-title reveal" style="color:#fff">Люди никуда<br>не исчезли из соцсетей</h2>
+    <p class="section-text reveal">Даже несмотря на блокировки, русскоязычная аудитория продолжает активно пользоваться всеми основными площадками. Вот ключевые данные по активности пользователей:</p>
+    <div class="audience-bars" id="audienceBars">
+      <div class="audience-bar-item reveal">
+        <div class="audience-bar-header">
+          <span class="audience-bar-name">✈️ Telegram</span>
+          <span class="audience-bar-count">93,6 млн MAU</span>
+        </div>
+        <div class="audience-bar-track"><div class="audience-bar-fill" data-width="100"></div></div>
+      </div>
+      <div class="audience-bar-item reveal">
+        <div class="audience-bar-header">
+          <span class="audience-bar-name">▶️ YouTube</span>
+          <span class="audience-bar-count">89 млн MAU</span>
+        </div>
+        <div class="audience-bar-track"><div class="audience-bar-fill" data-width="95"></div></div>
+      </div>
+      <div class="audience-bar-item reveal">
+        <div class="audience-bar-header">
+          <span class="audience-bar-name">📸 Instagram</span>
+          <span class="audience-bar-count">25+ млн MAU</span>
+        </div>
+        <div class="audience-bar-track"><div class="audience-bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="audience-bar-item reveal">
+        <div class="audience-bar-header">
+          <span class="audience-bar-name">🎵 TikTok</span>
+          <span class="audience-bar-count">60+ млн MAU</span>
+        </div>
+        <div class="audience-bar-track"><div class="audience-bar-fill" data-width="64"></div></div>
+      </div>
+      <div class="audience-bar-item reveal">
+        <div class="audience-bar-header">
+          <span class="audience-bar-name">📰 Дзен</span>
+          <span class="audience-bar-count">77 млн MAU</span>
+        </div>
+        <div class="audience-bar-track"><div class="audience-bar-fill" data-width="82"></div></div>
+      </div>
+      <div class="audience-bar-item reveal">
+        <div class="audience-bar-header">
+          <span class="audience-bar-name">📱 ВКонтакте</span>
+          <span class="audience-bar-count">94 млн MAU</span>
+        </div>
+        <div class="audience-bar-track"><div class="audience-bar-fill" data-width="55"></div></div>
+      </div>
+    </div>
+    <p style="margin-top:32px; font-size:14px; color:rgba(255,255,255,0.35);">По данным Mediascope, Brand Analytics, ppc.world — конец 2025 / начало 2026 г.</p>
+    <div class="quote-block dark reveal" style="margin-top:48px;">
+      <div class="quote-text">Часть аудитории сидит в Instagram — как и сидела, часть в Telegram — как и сидела, часть в YouTube — как и сидела. У людей нет ни одной причины толпой бежать в другие социальные сети, потому что аналогов Telegram нет. Точно так же, как и нет аналогов Instagram. И мы должны уметь работать во всех этих площадках, потому что нужная аудитория для клиента может находиться в них всех.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz-section">
+  <div class="container">
+    <h2 class="section-title reveal">А ты знаешь, как дела<br>с блокировками в Китае?</h2>
+    <p class="section-text reveal">Россию часто сравнивают с Китаем, когда речь идёт о «суверенном интернете». Проверь, насколько хорошо ты понимаешь ситуацию — ответы могут удивить.</p>
+    <div class="quiz-container reveal" id="quizContainer"></div>
+  </div>
+</section>
+
+<section style="padding:60px 20px;">
+  <div class="container">
+    <div class="quote-block reveal">
+      <div class="quote-text">Мы не боимся суверенного интернета. Суверенный интернет — это дополнительный контроль государства с точки зрения безопасности. Это не охота за тем, чтобы вы не сидели в социальных сетях или не вели там бизнесы. Государству это всё равно. Единственная цель — государственная безопасность, и не более того. Вы сможете пользоваться всеми этими мессенджерами и социальными сетями спустя десятки лет.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label reveal">История доказывает</div>
+    <h2 class="section-title reveal">Каждое изменение —<br>это всплеск дохода</h2>
+    <p class="section-text reveal">Маркетологи в сфере рекламы зарабатывали больше всего именно в периоды изменений. Вот хронология:</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-title">Пандемия COVID-19</div>
+        <div class="timeline-text">Все бизнесы экстренно ушли в онлайн. Тем, кто умел работать с digital-рекламой, посыпались заказы. Спрос на специалистов по онлайн-продвижению вырос кратно.</div>
+        <div class="timeline-profit">💰 Доход специалистов — выше среднего</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-title">Блокировка Instagram</div>
+        <div class="timeline-text">Бизнесы в панике переходили в Telegram, ВК, другие площадки. Специалисты, которые умели работать кросс-платформенно, зарабатывали на миграции бюджетов.</div>
+        <div class="timeline-profit">💰 Тренд на многоканальность стартовал</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Запрет рекламы в Instagram</div>
+        <div class="timeline-text">С сентября 2025 г. реклама в Instagram официально запрещена. За два месяца объём рекламы в Telegram вырос на 67%. Перераспределено от 1 до 1,5 млрд ₽ бюджетов.</div>
+        <div class="timeline-profit">💰 Реклама в Telegram +67% за месяц</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-title">Эра многоканальности</div>
+        <div class="timeline-text">ФАС и РКН легализовали рекламу в Telegram и YouTube до конца года. Рынок требует специалистов, которые умеют работать сразу в 6–7 площадках и выстраивать кросс-канальные стратегии.</div>
+        <div class="timeline-profit">💰 Лучшее время входить в рынок</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 20px; background:var(--light);">
+  <div class="container">
+    <div class="quote-block reveal" style="background:var(--white);">
+      <div class="quote-text">Тот факт, что с какими-то социальными сетями ещё происходят непонятки, — для нас, как маркетологов, наоборот, это огромный плюс. Переводя клиента из одной площадки в другую, подключая дополнительные платформы — мы за всё это добираем дополнительные денежные средства. Маркетинговая стратегия должна быть рассчитана на все социальные сети: везде, где есть аудитория нашего клиента, мы должны туда заходить и эту аудиторию для наших нужд брать.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="section-label reveal">Рекламный рынок России</div>
+    <h2 class="section-title reveal">Рынок, который<br>только растёт</h2>
+    <p class="section-text reveal">Объём рекламного рынка в млрд ₽ по данным АКАР и экспертных прогнозов. Даже при замедлении темпов рост не останавливается — он системный.</p>
+    <div class="growth-chart reveal" id="growthChart">
+      <div class="chart-bars">
+        <div class="chart-bar-wrapper">
+          <div class="chart-bar-value">730</div>
+          <div class="chart-bar" data-height="40" style="background:rgba(0,0,0,0.12)"></div>
+          <div class="chart-bar-label">2023</div>
+        </div>
+        <div class="chart-bar-wrapper">
+          <div class="chart-bar-value">904</div>
+          <div class="chart-bar" data-height="52" style="background:rgba(0,0,0,0.2)"></div>
+          <div class="chart-bar-label">2024</div>
+          <div class="chart-bar-growth">+24%</div>
+        </div>
+        <div class="chart-bar-wrapper">
+          <div class="chart-bar-value">982</div>
+          <div class="chart-bar" data-height="60"></div>
+          <div class="chart-bar-label">2025</div>
+          <div class="chart-bar-growth">+8,5%</div>
+        </div>
+        <div class="chart-bar-wrapper">
+          <div class="chart-bar-value">~1 200</div>
+          <div class="chart-bar" data-height="75"></div>
+          <div class="chart-bar-label">2026</div>
+          <div class="chart-bar-growth">прогноз</div>
+        </div>
+        <div class="chart-bar-wrapper">
+          <div class="chart-bar-value">>2 000</div>
+          <div class="chart-bar" data-height="100"></div>
+          <div class="chart-bar-label">2026*</div>
+          <div class="chart-bar-growth" style="font-size:10px">с учётом ритейл-медиа (Okkam)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label reveal">Почему не страшно</div>
+    <h2 class="section-title reveal">VPN никуда не денется.<br>И вот почему.</h2>
+    <div class="adv-grid">
+      <div class="adv-card reveal">
+        <div class="adv-number">01</div>
+        <div class="adv-title">Глобальный рынок VPN: $39+ млрд</div>
+        <div class="adv-text">Объём мирового рынка VPN превысил 39 млрд долларов в 2023 г. и продолжает расти со скоростью 15–22% в год. Индустрия VPN в разы больше бюджетов, направляемых на борьбу с ней.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number">02</div>
+        <div class="adv-title">Китай пытается с 2009 года</div>
+        <div class="adv-text">Великий китайский файрвол — самая совершенная система блокировок в мире. Но даже в 2026 году жители Китая продолжают пользоваться VPN. Полностью заблокировать VPN технически невозможно.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number">03</div>
+        <div class="adv-title">VPN может создать каждый</div>
+        <div class="adv-text">Современные протоколы (VLESS, Reality) маскируют трафик так, что даже глубокая проверка пакетов (DPI) не может их отличить от обычного HTTPS. Создать свой VPN-сервер — задача уровня студента.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number">04</div>
+        <div class="adv-title">ФАС легализовали рекламу в Telegram и YouTube</div>
+        <div class="adv-text">До конца 2026 года ФАС и Роскомнадзор официально не вмешиваются в рекламу в Telegram и YouTube. Реклама там полностью легальна. Это прямой сигнал рынку.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number">05</div>
+        <div class="adv-title">Instagram жив спустя 4 года</div>
+        <div class="adv-text">Прошло почти 4 года с блокировки Instagram в 2022 г. В мае 2025 — 5,64 млн установок приложения за месяц. 19,6 млн активных авторов. Рынок рекламы там продолжает работать.</div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-number">06</div>
+        <div class="adv-title">Суверенный интернет ≠ закрытый</div>
+        <div class="adv-text">Цель государства — контроль информационной безопасности, а не уничтожение бизнеса в соцсетях. Даже в Китае WeChat стал суперприложением для бизнеса. Аналогичный путь идёт мессенджер MAX.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 20px;">
+  <div class="container">
+    <div class="quote-block reveal">
+      <div class="quote-text">Если мы уходим с какой-то социальной сети, потому что не понимаем, что с ней будет, и мы просто такие «ой, моя хата с краю» — это большущая ошибка. Потому что если в Instagram огромная аудитория, если в Telegram огромная аудитория — мы с каждой из этих социальных сетей должны уметь работать. Мы по-прежнему все там сидим, все там продвигаемся. И будем сидеть. Потому что аналогов — нет.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="section-label reveal">Ты должен быть везде</div>
+    <h2 class="section-title reveal">7 площадок —<br>одна стратегия</h2>
+    <p class="section-text reveal">Маркетолог в сфере рекламы 2026 года обязан уметь работать во всех площадках, где есть аудитория клиента. Это не «просто закупка рекламы» — это комплексная маркетинговая стратегия с кросс-канальными связками.</p>
+    <div class="platforms-visual reveal">
+      <div class="platform-card"><div class="platform-icon">📸</div><div class="platform-card-name">Instagram</div></div>
+      <div class="platform-card"><div class="platform-icon">✈️</div><div class="platform-card-name">Telegram</div></div>
+      <div class="platform-card"><div class="platform-icon">▶️</div><div class="platform-card-name">YouTube</div></div>
+      <div class="platform-card"><div class="platform-icon">📱</div><div class="platform-card-name">ВКонтакте</div></div>
+      <div class="platform-card"><div class="platform-icon">🎵</div><div class="platform-card-name">TikTok</div></div>
+      <div class="platform-card"><div class="platform-icon">📰</div><div class="platform-card-name">Дзен</div></div>
+      <div class="platform-card" style="background: var(--red); color: var(--white);"><div class="platform-icon">💬</div><div class="platform-card-name" style="color: var(--white);">MAX</div></div>
+    </div>
+    <div style="margin-top: 48px;" class="reveal">
+      <div class="section-label">Реальность рынка</div>
+      <h3 style="font-family:'Unbounded',sans-serif; font-size:22px; margin-bottom:16px;">Большинство специалистов работают только в 2–3 соцсетях</h3>
+      <p class="section-text">Опытные маркетологи до сих пор работают «по старинке» — в Instagram и Telegram, максимум ВК. Они не развиваются, не осваивают новые площадки. Это значит, что у тебя, как у новичка с полным набором навыков, конкуренции практически нет.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 20px;">
+  <div class="container">
+    <div class="quote-block reveal">
+      <div class="quote-text">Такое количество социальных сетей, в которых вы умеете работать и продвигаться — это для вашего клиента огромный показатель, что вы профессионал. Это для вас огромный плюс: нет ни одной соцсети, в которой вы не умеете работать, а это увеличивает ваше число клиентов, потому что они приходят с разными запросами — и каждый запрос вы можете сделать максимально качественно. Когда вы это знаете — не сделать результат клиенту просто невозможно.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section class="max-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="max-badge reveal">Впервые на рынке</div>
+    <h2 class="max-title reveal">В потоке 17 —<br>обучение мессенджеру MAX</h2>
+    <p class="max-text reveal">Впервые на рынке обучения маркетологов даётся полноценная работа с национальным мессенджером MAX. Пока трафик там дешёвый, а конкурентов нет.</p>
+    <p class="max-text reveal">Бизнесам уже нужно туда переходить. Сами они этого сделать не могут. Это — твоя возможность зарабатывать прямо сейчас.</p>
+    <div class="max-features reveal">
+      <div class="max-feature"><div class="max-feature-title">Дешёвый трафик</div><div class="max-feature-text">Стоимость привлечения клиента в MAX значительно ниже, чем в других площадках</div></div>
+      <div class="max-feature"><div class="max-feature-title">Нет конкуренции</div><div class="max-feature-text">Практически никто из маркетологов пока не умеет работать с MAX</div></div>
+      <div class="max-feature"><div class="max-feature-title">Государственная поддержка</div><div class="max-feature-text">MAX — национальный мессенджер с вектором на суперприложение по модели WeChat</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label reveal">Рынок труда</div>
+    <h2 class="section-title reveal">Квалифицированных<br>маркетологов — катастрофически мало</h2>
+    <p class="section-text reveal">Рынок перестроился, но специалисты — нет. Бизнесу нужны маркетологи нового типа: те, кто понимает стратегию, умеет работать кросс-платформенно и даёт измеримый результат.</p>
+    <div class="stats-grid" style="margin-top:48px;">
+      <div class="stat-card reveal">
+        <div class="stat-number" style="font-size:36px">+<span class="counter" data-target="52">0</span>%</div>
+        <div class="stat-label">рост спроса на digital-маркетологов за последние 2 года (данные Минтруда)</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" style="font-size:36px"><span class="counter" data-target="200">0</span>+</div>
+        <div class="stat-label">тыс. ₽/мес — доход квалифицированного маркетолога с навыками e-commerce</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 20px;">
+  <div class="container">
+    <div class="quote-block reveal">
+      <div class="quote-text">Быть специалистом, который просто в Instagram закупает рекламу или в Telegram закупает рекламу — это невозможно сейчас. Такого не будет уже никогда. Вы должны быть профессионалами на рынке. Моя задача — из вас сделать не просто обычных специалистов по рекламе, которые были в 22–23 году, а настоящих профессионалов рынка, которые могут работать с разными клиентами — от маленьких рекламных бюджетов до миллионных бюджетов и больших корпораций.</div>
+      <div class="quote-author">— Александра Самородова</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="section-label reveal">Частые страхи</div>
+    <h2 class="section-title reveal">«А вдруг всё<br>заблокируют?»</h2>
+    <div style="margin-top:48px;">
+      <div class="accordion-item reveal">
+        <div class="accordion-header" onclick="toggleAccordion(this)"><span>Telegram заблокируют — и что тогда?</span><span class="accordion-icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">РКН уже пытался заблокировать Telegram в 2018 году — и не смог технически. MAU Telegram в России на декабрь 2025 — 93,6 млн человек. 700 000 россиян подписали петицию против блокировки. ФАС и РКН официально легализовали рекламу в Telegram до конца 2026 года. Развитие Telegram происходит настолько технологично, что Дуров всё уже для этого предусмотрел. Даже если завтра произойдёт замедление — аудитория уже знает, что такое VPN. А ты как маркетолог заработаешь на миграции бюджетов.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header" onclick="toggleAccordion(this)"><span>А если запретят VPN?</span><span class="accordion-icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Глобальный рынок VPN — более $39 млрд. Индустрия VPN в разы больше бюджетов, выделяемых на борьбу с ней. Китай пытается заблокировать VPN с 2009 года — безуспешно. Современные протоколы (VLESS, Reality) технически неотличимы от обычного HTTPS-трафика. VPN может создать каждый школьник. Это система сдержек и противовесов — VPN выгоден всем. Если это не смог сделать технологичный Китай — Россия тем более не сможет.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header" onclick="toggleAccordion(this)"><span>Зачем платить за обучение, если соцсети могут исчезнуть?</span><span class="accordion-icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Ты учишься не «вести Instagram». Ты учишься маркетинговой стратегии — как обеспечить бизнесу продажи через любые каналы. Соцсети — это инструменты, которые меняются. Но потребность бизнеса в клиентах — вечна. Если завтра появится новая площадка, ты будешь знать, как в ней работать, потому что ты понимаешь принципы, а не кнопки.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header" onclick="toggleAccordion(this)"><span>А вдруг маркетологов заменит ИИ?</span><span class="accordion-icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">ИИ не способен выстраивать маркетинговую стратегию, работая с реальными бизнес-данными конкретного клиента. Он не может принимать решение, как распределять рекламный бюджет. Он не понимает контекст рынка, не чувствует аудиторию и не может вести переговоры с блогерами. Эксперты подтверждают: ИИ уберёт только слабых исполнителей — тех, кто делает шаблонную работу. Профессионалу ИИ не угрожает ничем.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header" onclick="toggleAccordion(this)"><span>Реклама — это вообще перспективно?</span><span class="accordion-icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Объём рекламного рынка в России в 2025 г. — почти 1 трлн ₽. Прогноз на 2026 — рост минимум на 6–15%. Ритейл-медиа выросли на 40% за год. Digital-реклама — самый быстрорастущий сегмент. Реклама — одна из немногих сфер, которая растёт при любых экономических условиях.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label reveal" style="color:var(--red)">Итог</div>
+    <h2 class="section-title reveal">Пока одни боятся изменений,<br>другие <span class="cta-highlight">зарабатывают</span> на них</h2>
+    <p class="cta-text reveal">Блокировки, новые площадки, смена правил — для настоящего маркетолога это не проблема. Это возможность. Каждое изменение = новые бюджеты клиентов = твой доход. Сейчас — лучшее время стать тем специалистом, которого ищет весь рынок.</p>
+    <div class="alumni-block reveal" style="background:rgba(255,255,255,0.05);">
+      <div class="alumni-icon">🤝</div>
+      <div class="alumni-title" style="color:var(--white);">После обучения ты не остаёшься один</div>
+      <p class="alumni-text" style="color:rgba(255,255,255,0.55);">Ты переходишь в чат выпускников, где всегда можешь уточнить актуальную информацию, задать вопросы, получить поддержку. Любые изменения на рынке — ты всегда в курсе и всегда знаешь, как действовать. Никакие блокировки тебе не страшны.</p>
+    </div>
+    <div style="margin-top:48px;" class="reveal">
+      <p class="cta-text" style="margin-bottom:24px; font-size:16px;">Присоединяйся к потоку 17 по более выгодной цене — чем ближе к старту обучения, тем выше стоимость.</p>
+      <a href="https://t.me/alina_sevalkina" target="_blank" rel="noopener noreferrer" class="cta-button" style="text-decoration:none;" onclick="window.open('https://t.me/alina_sevalkina','_blank');return false;">Узнать подробнее →</a>
+    </div>
+    <p style="margin-top:48px; font-size:13px; color:rgba(255,255,255,0.25);">Данные: АКАР, Okkam, Mediascope, Brand Analytics, hh.ru, ppc.world, АРИР, AdIndex, Digital Geeks, ВШЭ, Market Research Future, TAdviser · 2025–2026</p>
+  </div>
+</section>
+
+<script>
+const quizData = [
+  {
+    question: "Когда Китай начал строить «Великий файрвол» и блокировать западные соцсети?",
+    options: ["В 2019 году", "В 2015 году", "В 2009 году", "В 2003 году"],
+    correct: 2,
+    explanation: "Великий китайский файрвол активно блокирует западные сервисы с 2009 года — уже 17 лет. Но люди в Китае до сих пор пользуются VPN и заходят в заблокированные соцсети. Если самая технологичная система цензуры в мире не смогла полностью закрыть доступ — то менее мощная система тем более не сможет."
+  },
+  {
+    question: "Удалось ли Китаю полностью заблокировать VPN за 17 лет борьбы?",
+    options: ["Да, VPN в Китае не работает", "Нет — люди по-прежнему пользуются VPN", "Да, но только для иностранцев", "VPN разрешён в Китае"],
+    correct: 1,
+    explanation: "Несмотря на 17 лет борьбы и технологию глубокой проверки пакетов (DPI), китайцы продолжают пользоваться VPN. Индустрия VPN — это рынок в $39+ млрд, который растёт на 15–22% ежегодно. Бюджеты на борьбу с VPN в разы меньше, чем объём самой индустрии. VPN выгоден слишком многим — он никуда не денется."
+  },
+  {
+    question: "Что произошло с бизнесом в Китае после создания суверенного интернета?",
+    options: ["Бизнес в интернете исчез", "Появился WeChat — суперприложение для бизнеса и жизни", "Компании ушли в офлайн", "Реклама была запрещена"],
+    correct: 1,
+    explanation: "В Китае появился WeChat — суперприложение, в котором можно вызвать такси, заказать доставку, оплатить покупки, связаться с любым магазином. Бизнес не исчез — он адаптировался. В России аналогичный путь идёт мессенджер MAX. А маркетологи, которые умеют работать в новых условиях, зарабатывают больше всех."
+  },
+  {
+    question: "Сколько русскоязычных пользователей в Telegram на конец 2025 года?",
+    options: ["Около 30 млн", "Около 55 млн", "Более 93 млн", "Менее 20 млн"],
+    correct: 2,
+    explanation: "MAU Telegram в России — 93,6 млн человек (декабрь 2025, Mediascope). Несмотря на угрозы блокировки, аудитория растёт. ФАС и РКН легализовали рекламу в Telegram до конца 2026 года. Где аудитория — там и бизнес. Где бизнес — там нужен маркетолог."
+  }
+];
+
+let currentQuizStep = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (currentQuizStep >= quizData.length) {
+    container.innerHTML = '<div style="text-align:center; padding:40px 0;"><div style="font-size:48px; margin-bottom:16px;">🎯</div><div class="quiz-question" style="margin-bottom:16px;">Теперь ты видишь картину</div><p style="font-size:16px; line-height:1.7; color:var(--gray); max-width:600px; margin:0 auto;">Блокировки не уничтожают рынок — они его трансформируют. И те, кто умеет работать в новых условиях, получают кратный рост дохода. Китай доказал: бизнес в интернете невозможно остановить. Можно только адаптироваться и зарабатывать.</p></div>';
+    return;
+  }
+  const q = quizData[currentQuizStep];
+  container.innerHTML = `<div class="quiz-step-indicator">ВОПРОС ${currentQuizStep + 1} ИЗ ${quizData.length}</div><div class="quiz-question">${q.question}</div><div class="quiz-options">${q.options.map((opt, i) => `<div class="quiz-option" data-index="${i}" onclick="selectAnswer(${i})">${opt}</div>`).join('')}</div><div class="quiz-result" id="quizResult">${q.explanation}</div><button class="quiz-next" id="quizNext" onclick="nextQuestion()">Следующий вопрос →</button>`;
+}
+
+function selectAnswer(index) {
+  const q = quizData[currentQuizStep];
+  const options = document.querySelectorAll('.quiz-option');
+  if (document.querySelector('.quiz-option.correct, .quiz-option.wrong')) return;
+  options.forEach((opt, i) => {
+    if (i === q.correct) opt.classList.add('correct');
+    else if (i === index) opt.classList.add('wrong');
+    opt.style.pointerEvents = 'none';
+  });
+  document.getElementById('quizResult').classList.add('visible');
+  document.getElementById('quizNext').classList.add('visible');
+}
+
+function nextQuestion() { currentQuizStep++; renderQuiz(); }
+renderQuiz();
+
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const body = item.querySelector('.accordion-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(el => { el.classList.remove('open'); el.querySelector('.accordion-body').style.maxHeight = '0'; });
+  if (!isOpen) { item.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
+}
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.querySelectorAll('.audience-bar-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+      entry.target.querySelectorAll('.chart-bar').forEach(bar => { bar.style.height = bar.dataset.height + '%'; });
+      entry.target.querySelectorAll('.counter').forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        if (counter.dataset.animated) return;
+        counter.dataset.animated = 'true';
+        let current = 0;
+        const increment = Math.ceil(target / 60);
+        const timer = setInterval(() => { current += increment; if (current >= target) { current = target; clearInterval(timer); } counter.textContent = current.toLocaleString('ru-RU'); }, 25);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, #audienceBars, #growthChart').forEach(el => { revealObserver.observe(el); });
+document.querySelectorAll('.audience-bar-item').forEach(el => {
+  new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { const fill = entry.target.querySelector('.audience-bar-fill'); if (fill) setTimeout(() => { fill.style.width = fill.dataset.width + '%'; }, 200); } }); }, { threshold: 0.3 }).observe(el);
+});
+</script>
+</body>
+</html>
